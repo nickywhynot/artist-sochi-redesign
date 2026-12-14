@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Запрос артисту на детский день рождения в Сочи | Artist.ru</title>
+<meta name="description" content="Составьте черновик запроса артисту на детский день рождения в Сочи.">
+<script src="brief.js" defer></script>
+<style>
+:root{color-scheme:light;--powder:#f6eeef;--ink:#212856;--brick:#aa332b;--muted:#565b75;--rule:#d8cad2;--white:#fffcfc;--grid:#ffffff22}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--powder);font:16px/1.5 Arial,"DejaVu Sans",sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit;text-underline-offset:.2em}
+a:hover{text-decoration-color:var(--brick)}
+:focus-visible{outline:2px solid var(--brick);outline-offset:3px}
+.header{border-bottom:1px solid var(--rule)}
+.wrap{width:min(1280px,calc(100% - 96px));margin-inline:auto}
+.header .wrap{min-height:75px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-size:38px;line-height:1;font-weight:900;letter-spacing:-.08em;text-decoration:none}
+.logo b{color:var(--brick)}
+.location{font-size:13px;font-weight:700;color:var(--muted);margin-left:18px}
+.back-link{font-weight:700;font-size:14px}
+.back-link span{padding-right:7px}
+main{width:min(1280px,calc(100% - 96px));margin-inline:auto}
+.sheet{display:grid;grid-template-columns:1.04fr .96fr;padding-top:35px}
+.editor{padding:10px 49px 43px 0}
+.category,.number,.ticket-top,.note-tag{font:700 12px/1.5 "Liberation Mono","DejaVu Sans Mono",monospace;text-transform:uppercase;letter-spacing:.085em}
+.category{color:var(--muted);display:flex;align-items:center;gap:9px}
+.category i{font-style:normal;color:var(--brick)}
+h1,h2,p{margin:0}
+h1{font-size:clamp(42px,5.9vw,85px);line-height:.98;letter-spacing:-.066em;margin-top:24px}
+h1 span{display:block;color:var(--brick);font:italic 600 .91em/.99 Georgia,"DejaVu Serif",serif;letter-spacing:-.057em}
+.lede{margin:16px 0 25px;color:var(--muted)}
+.fields{border-top:1px solid var(--ink)}
+.field{display:grid;align-items:center;grid-template-columns:36px 1fr 1.18fr;gap:8px;min-height:69px;padding-block:10px;border-bottom:1px solid var(--rule)}
+.field:last-child{border-bottom-color:var(--ink)}
+.number{color:var(--brick);align-self:center}
+.field label{font-weight:700;line-height:1.2}
+.small{display:block;font-weight:400;font-size:12px;color:var(--muted);margin-top:4px}
+.field select,.field input{width:100%;min-width:0;height:44px;background:var(--white);border:1px solid var(--rule);border-radius:1px;padding:8px 11px}
+.field select{padding-right:6px}
+.field input::placeholder{color:var(--muted);opacity:1}
+.form-actions{margin-top:17px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.text-button{font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:.24em;background:none;padding:7px 0;color:var(--ink);border:0}
+.reset{color:var(--muted);font-weight:400}
+.stage{display:grid;place-items:center;align-content:center;position:relative;padding:42px 44px;background-color:var(--ink);background-image:linear-gradient(to right,var(--grid) 1px,transparent 1px),linear-gradient(to bottom,var(--grid) 1px,transparent 1px);background-size:27px 27px;min-width:0}
+.ticket{background:var(--white);box-shadow:8px 8px 0 #141a3b;transform:rotate(1.3deg);width:100%;position:relative}
+.ticket-top{padding:26px 28px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--muted)}
+.ticket-label{margin:18px 90px 0 28px}
+.ticket h2{font-size:clamp(27px,3vw,42px);line-height:1.09;letter-spacing:-.05em}
+.stamp{position:absolute;top:56px;right:26px;color:var(--brick);width:62px;height:62px;transform:rotate(9deg)}
+.message{display:block;resize:none;width:calc(100% - 52px);height:160px;margin:17px 26px 15px;border:1px solid transparent;padding:3px 1px;color:var(--ink);overflow:hidden;background:transparent;font:400 18px/1.54 Georgia,"DejaVu Serif",serif}
+.ticket-bottom{position:relative;display:grid;gap:7px;border-top:1px dashed #aa9baf;padding:20px 28px 17px}
+.ticket-bottom:before,.ticket-bottom:after{content:"";position:absolute;top:-9px;width:18px;height:18px;border-radius:100%;background:var(--ink)}
+.ticket-bottom:before{left:-9px}.ticket-bottom:after{right:-9px}
+.copy{display:flex;align-items:center;justify-content:space-between;gap:9px;min-height:49px;padding:10px 14px;border:0;border-radius:0;background:var(--brick);color:#fff;font-weight:700;text-align:left}
+.copy:hover{background:#872822}
+.copy svg{width:20px;height:20px;flex-shrink:0}
+.copy-info{font-size:12px;color:var(--muted);line-height:1.42;min-height:17px}
+.notes{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:26px;padding:26px 0 43px;border-top:1px solid var(--rule);margin-top:32px}
+.notes h2{font-size:28px;line-height:1.2;letter-spacing:-.045em;margin-bottom:8px}
+.notes p{font-size:14px;color:var(--muted)}
+.notes .back-link{width:max-content;margin-top:6px;max-width:100%}
+noscript{display:block;margin:10px 0;color:var(--brick);font-weight:700}
+@media(max-width:1050px){
+  .wrap,main{width:calc(100% - 60px)}
+  .editor{padding-right:26px}
+  .stage{padding:35px 24px}
+  .field{grid-template-columns:29px .94fr 1.06fr;gap:5px}
+  .field select,.field input{font-size:14px;padding-left:7px;padding-right:4px}
+}
+@media(max-width:740px){
+  .wrap,main{width:calc(100% - 36px)}
+  .header .wrap{min-height:57px}
+  .logo{font-size:30px}
+  .location{margin-left:9px}
+  .sheet,.notes{grid-template-columns:1fr}
+  .sheet{padding-top:18px}
+  .editor{padding:4px 0 24px}
+  h1{font-size:clamp(49px,11vw,70px);margin-top:17px}
+  .lede{margin:12px 0 18px}
+  .stage{padding:31px 20px}
+  .ticket{transform:none}
+  .category,.ticket-top{font-size:11px}
+  .ticket-top,.ticket-bottom{padding-left:17px;padding-right:17px}
+  .ticket-label{margin-left:17px}
+  .message{margin-left:15px;margin-right:15px;width:calc(100% - 30px);font-size:17px}
+  .stamp{right:13px;width:52px;height:52px}
+  .notes{gap:11px;margin-top:24px;padding-top:18px;padding-bottom:24px}
+}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style></head>
+<body>
+<header class="header"><div class="wrap"><div><a class="logo" href="index.html" aria-label="Artist.ru, к каталогу">artist<b>.</b>ru</a><span class="location">Сочи</span></div><a class="back-link" href="index.html"><span aria-hidden="true">←</span>К каталогу</a></div></header>
+<main>
+<div class="sheet">
+<section class="editor" aria-labelledby="brief-heading">
+<div class="category">Детские праздники <i aria-hidden="true">/</i> Черновик запроса</div>
+<h1 id="brief-heading">День рождения <span>в Сочи</span></h1>
+<p class="lede">Заполните то, что уже известно. Черновик для артиста обновится сам.</p>
+<noscript>Для обновления текста нужен JavaScript. Можно вернуться в каталог и открыть профиль артиста.</noscript>
+<form id="brief-form">
+<div class="fields">
+<div class="field"><span class="number" aria-hidden="true">01</span><label for="age">Возраст детей</label>
+<select id="age" name="age"><option value="">Не указан</option><option value="3-5">3–5 лет</option><option value="6-8">6–8 лет</option><option value="9-12">9–12 лет</option><option value="13-16">13–16 лет</option><option value="mixed">Разный возраст</option></select></div>
+<div class="field"><span class="number" aria-hidden="true">02</span><label for="format">Что хотите устроить</label>
+<select id="format" name="format"><option value="">Пока не решили</option><option value="theatre">Спектакль</option><option value="magic">Фокусы</option><option value="either">Спектакль или фокусы</option><option value="animator">Аниматоры и игры</option><option value="workshop">Мастер-класс</option></select></div>
+<div class="field"><span class="number" aria-hidden="true">03</span><label for="date">Дата праздника<span class="small">Можно не указывать</span></label>
+<input id="date" name="date" type="date"></div>
+<div class="field"><span class="number" aria-hidden="true">04</span><label for="budget">Бюджет на программу<span class="small">С учётом выезда, необязательно</span></label>
+<input id="budget" name="budget" type="number" min="1" max="9999999" step="1" inputmode="numeric" placeholder="Например, 20000 ₽"></div>
+</div>
+<div class="form-actions"><button class="text-button" type="button" id="example">Заполнить пример</button><button class="text-button reset" type="reset">Очистить поля</button></div>
+</form>
+</section>
+<section class="stage" aria-labelledby="preview-title">
+<div class="ticket">
+<div class="ticket-top"><span>Текст для артиста</span><span>Черновик</span></div>
+<div class="ticket-label"><h2 id="preview-title">Запрос на праздник</h2></div>
+<svg class="stamp" viewBox="0 0 90 90" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="45" cy="45" r="42" stroke-width="2"/><circle cx="45" cy="45" r="37" stroke-dasharray="1 3" stroke-width="1.2"/><g stroke-width="2.6"><path d="M22 64H68M26 64V41Q26 38 29 38H61Q64 38 64 41V64M26 46Q32 53 38 46Q45 53 52 46Q58 53 64 46M45 37V29M35 37V31M55 37V31M45 24V20M34 26L32 23M56 26L58 23M22 29L25 31M67 29L64 32"/></g></svg>
+<textarea id="message" aria-label="Текст черновика для артиста" class="message" rows="6" readonly spellcheck="false">Здравствуйте! Планируем детский день рождения в Сочи.
+
+Подскажите, какую программу вы можете предложить, сколько она длится и сколько стоит с учётом выезда?</textarea>
+<div class="ticket-bottom">
+<button class="copy" id="copy" type="button" aria-describedby="copy-info"><span id="copy-label">Скопировать запрос</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M8 8H21V22H8ZM4 16H2V2H15V4"/></svg></button>
+<p class="copy-info" id="copy-info" role="status">Ничего не отправляется. Текст можно вставить в переписку.</p>
+</div>
+</div>
+</section>
+</div>
+<section class="notes" aria-labelledby="notes-heading"><div><div class="note-tag">Что дальше</div><h2 id="notes-heading">Кому написать</h2><p>Откройте профиль в каталоге и отправьте текст сами. Если артист из другого города, уточните, сможет ли он приехать в Сочи.</p></div><a class="back-link" href="index.html">Посмотреть артистов в каталоге <span aria-hidden="true">↗</span></a></section>
+</main></body></html>
